@@ -2,20 +2,36 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MS Trinh English Center</title>
-<script>
-// Chuyen tiep: kq.mstrinhielts.com/<ma_file>  ->  file tren Google Drive cua trung tam
-var id = location.pathname.replace(/^\/+|\/+$/g, '');
-if (/^[A-Za-z0-9_-]{20,80}$/.test(id)) {
-  location.replace('https://drive.google.com/file/d/' + id + '/view');
-}
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết quả học tập – MS Trinh English Center</title>
+<style>
+  html, body { margin: 0; height: 100%; font-family: Arial, Helvetica, sans-serif; background: #f4f4f4; }
+  .bar { height: 52px; display: flex; align-items: center; justify-content: space-between;
+         padding: 0 14px; background: #fff; border-top: 5px solid #C8102E; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .brand b { color: #C8102E; font-size: 18px; letter-spacing: .5px; }
+  .brand span { display: block; color: #1E8E3E; font-size: 11px; font-weight: bold; }
+  .bar a { color: #C8102E; font-size: 13px; font-weight: bold; text-decoration: none; }
+  #view { position: absolute; top: 57px; left: 0; right: 0; bottom: 0; }
+  iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+  .msg { padding: 40px 20px; text-align: center; color: #555; line-height: 1.6; }
+</style>
 </head>
-<body style="font-family:Arial,sans-serif;text-align:center;padding:40px 16px;color:#222">
-<h2 style="color:#C8102E;margin:0">MS TRINH</h2>
-<div style="color:#1E8E3E;font-weight:bold">English Center</div>
-<p>Đang mở kết quả học tập của con...</p>
-<p style="font-size:14px;color:#666">Nếu trang không tự mở, Quý phụ huynh vui lòng liên hệ Hotline 0966 802 457.</p>
+<body>
+  <div class="bar">
+    <div class="brand"><b>MS TRINH</b><span>English Center</span></div>
+    <a href="tel:0966802457">☎ 0966 802 457</a>
+  </div>
+  <div id="view"><div class="msg">Đang mở kết quả học tập của con...</div></div>
+<script>
+  // kq.mstrinhielts.com/<mã file> -> hiển thị phiếu/video ngay trên trang này (không chuyển hướng)
+  var id = location.pathname.replace(/^\/+|\/+$/g, '');
+  var view = document.getElementById('view');
+  if (/^[A-Za-z0-9_-]{20,80}$/.test(id)) {
+    view.innerHTML = '<iframe src="https://drive.google.com/file/d/' + id +
+      '/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+  } else {
+    view.innerHTML = '<div class="msg">Không tìm thấy kết quả.<br>Quý phụ huynh vui lòng liên hệ hotline <b>0966 802 457</b>.</div>';
+  }
+</script>
 </body>
 </html>
