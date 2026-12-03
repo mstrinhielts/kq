@@ -26,7 +26,14 @@
   // kq.mstrinhielts.com/<mã file> -> hiển thị phiếu/video ngay trên trang này (không chuyển hướng)
   var id = location.pathname.replace(/^\/+|\/+$/g, '');
   var view = document.getElementById('view');
-  if (/^[A-Za-z0-9_-]{20,80}$/.test(id)) {
+  var WEB = 'https://quanlyhocvien-cmq3.onrender.com';
+  if (id === 'giao-vien' || id === 'giao-vien-nhap-diem') {
+    // Nút trong tin nhắc giáo viên: mở danh sách báo cáo cần nhập trên web quản lý
+    location.replace(WEB + '/#/course-reports');
+  } else if (/^kqv?-[A-Za-z0-9_-]{16,60}$/.test(id)) {
+    // Phiếu báo cáo / video do web quản lý học viên tạo (kq-… = phiếu, kqv-… = video)
+    view.innerHTML = '<iframe src="' + WEB + '/kq/' + id + '" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+  } else if (/^[A-Za-z0-9_-]{20,80}$/.test(id)) {
     view.innerHTML = '<iframe src="https://drive.google.com/file/d/' + id +
       '/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>';
   } else {
