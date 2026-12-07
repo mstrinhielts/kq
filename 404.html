@@ -30,6 +30,10 @@
   if (id === 'giao-vien' || id === 'giao-vien-nhap-diem') {
     // Nút trong tin nhắc giáo viên: mở danh sách báo cáo cần nhập trên web quản lý
     location.replace(WEB + '/#/course-reports');
+  } else if (/^bn-[A-Za-z0-9_-]{16,60}$/.test(id)) {
+    // Nút "Báo con nghỉ hôm nay" trong tin nhắc lịch học: phụ huynh chọn lý do nghỉ (trang do web quản lý tạo)
+    document.title = 'Báo con nghỉ học – MS Trinh';
+    view.innerHTML = '<iframe src="' + WEB + '/kq/' + id + '"></iframe>';
   } else if (/^kqv?-[A-Za-z0-9_-]{16,60}$/.test(id)) {
     // Phiếu báo cáo / video do web quản lý học viên tạo (kq-… = phiếu, kqv-… = video)
     view.innerHTML = '<iframe src="' + WEB + '/kq/' + id + '" allow="autoplay; fullscreen" allowfullscreen></iframe>';
