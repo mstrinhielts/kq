@@ -28,8 +28,12 @@
   var view = document.getElementById('view');
   var WEB = 'https://quanlyhocvien-cmq3.onrender.com';
   if (id === 'giao-vien' || id === 'giao-vien-nhap-diem') {
-    // Nút trong tin nhắc giáo viên: mở danh sách báo cáo cần nhập trên web quản lý
-    location.replace(WEB + '/#/course-reports');
+    // Nút trong tin nhắc giáo viên: mở danh sách báo cáo cần nhập của web quản lý
+    // NGAY TRÊN kq.mstrinhielts.com (khung toàn màn hình, không chuyển sang domain onrender)
+    document.title = 'Giáo viên nhập điểm – MS Trinh';
+    document.querySelector('.bar').style.display = 'none';
+    view.style.top = '0';
+    view.innerHTML = '<iframe src="' + WEB + '/#/course-reports" allow="clipboard-write; fullscreen"></iframe>';
   } else if (/^bn-[A-Za-z0-9_-]{16,60}$/.test(id)) {
     // Nút "Báo con nghỉ hôm nay" trong tin nhắc lịch học: phụ huynh chọn lý do nghỉ (trang do web quản lý tạo)
     document.title = 'Báo con nghỉ học – MS Trinh';
